@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valeria & Alfredo - Nos Casamos</title>
+    <!-- Carga de Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carga de fuentes personalizadas: Playfair Display (elegante), Inter (cuerpo) y una script para el toque caligráfico -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700&family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+    <style>
+        /* Definición de la paleta de colores y fuentes personalizadas */
+        :root {
+            --color-green-dark: #3A4B3C; /* Verde Oscuro/Oliva */
+            --color-gold: #D4AF37;       /* Dorado/Mostaza */
+            --color-light-bg: #F8F4EF;   /* Fondo Crema Suave */
+            --color-text-dark: #1f2937;  /* Gris Oscuro */
+            --font-heading: 'Playfair Display', serif;
+            --font-script: 'Dancing Script', cursive;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        .bg-green-dark { background-color: var(--color-green-dark); }
+        .text-green-dark { color: var(--color-green-dark); }
+        .text-gold { color: var(--color-gold); }
+        .font-heading { font-family: var(--font-heading); }
+        .font-script { font-family: var(--font-script); }
+        .bg-light-bg { background-color: var(--color-light-bg); }
+        
+        /* ============================================== */
+        /* CAMBIO 1: Estilos para el fondo de imagen y overlay de la PANTALLA INICIAL */
+        .welcome-bg {
+            /* Usando la misma imagen que tienes para la portada como fondo inicial */
+            background-image: url(WhatsApp\ Image\ 2025-11-23\ at\ 8.37.34\ PM.jpeg);
+            background-size: cover;
+            background-position: center;
+            position: relative; 
+        }
+
+        /* Overlay oscuro/de color para que el texto resalte */
+        .welcome-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            /* Filtro de color (p. ej., Verde Oscuro con opacidad) para unificar el diseño */
+            background-color: rgba(58, 75, 60, 0.5); /* 50% de opacidad del color verde */ 
+            z-index: 0; 
+        }
+        
+        /* Estilos específicos para la Portada (SECCIÓN 1) */
+        .cover-section {
+            /* Mantiene la URL de imagen original para esta sección */
+            background-image: url('WhatsApp Image 2025-11-23 at 8.39.35 PM.jpeg');
+            background-size: cover;
+            background-position: center;
+            height: 100vh; /* Altura de la vista completa */
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding-bottom: 5rem;
+            position: relative;
+        }
+        
+        /* Overlay oscuro para mejorar la legibilidad del texto en la portada */
+        .cover-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            /* Degradado de negro a transparente de abajo hacia arriba */
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%);
+        }
+
+        /* Estilo para el Carrusel (similar al video) */
+        .carousel-track {
+            display: flex;
+            animation: scroll-x 10s linear infinite;
+        }
+        
+        @keyframes scroll-x {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); } 
+        }
+
+        .carousel-track img {
+            width: 250px;
+            height: 350px;
+            object-fit: cover;
+            flex-shrink: 0;
+            margin: 0 8px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        /* Estilo para la línea de tiempo vertical (Itinerario) */
+        .timeline-item {
+            position: relative;
+            padding-left: 20px;
+            padding-bottom: 24px;
+            /* La línea vertical es el border-left */
+            border-left: 2px solid var(--color-gold); 
+        }
+
+        .timeline-item:last-child {
+            border-left: none; /* Elimina la línea en el último elemento */
+            padding-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -8px; /* Ajusta para que quede centrado en el borde */
+            top: 0;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: var(--color-green-dark);
+            border: 3px solid var(--color-gold); /* El punto dorado */
+        }
+
+        .timeline-item:last-child::before {
+            background-color: var(--color-gold);
+            border: 3px solid var(--color-green-dark);
+        }
+
+        /* Botón de inicio */
+        .start-button {
+            transition: all 0.3s ease;
+            /* Ajuste la sombra para que se vea mejor sobre el nuevo fondo de imagen */
+            box-shadow: 0 4px 15px rgba(58, 75, 60, 0.8); 
+        }
+    </style>
+</head>
+
+
+<body class="font-body text-gray-700 bg-light-bg min-h-screen">
+
+    <!-- 
+        ====================================================================================
+        1. PANTALLA DE INICIO (Con imagen de fondo y botón verde)
+        ==================================================================================== 
+    -->
+    <!-- AÑADIDO: welcome-bg para la imagen de fondo. ELIMINADO: bg-green-dark -->
+    <div id="welcome-screen" class="welcome-bg fixed inset-0 flex flex-col justify-center items-center z-50 transition-opacity duration-700">
+        <!-- Contenido principal sobre el filtro oscuro -->
+        <h1 class="font-script text-7xl md:text-8xl text-gold mb-4 relative z-20">Valeria & Alfredo</h1>
+        <p class="text-xl text-gray-200 mb-8 font-heading relative z-20">El inicio de nuestra historia</p>
+        
+        <!-- CAMBIO SOLICITADO: Botón en color verde oscuro con texto dorado -->
+        <button id="start-button" class="start-button px-8 py-3 bg-green-dark text-gold font-bold rounded-full hover:scale-105 relative z-20">
+            Abrir Invitación
+        </button>
+    </div>
+
+    <!-- 
+        ====================================================================================
+        AUDIO PLAYER (Pista de audio de ejemplo)
+        ==================================================================================== 
+    -->
+    <audio id="background-music" loop>
+        <!-- Manteniendo tu referencia local -->
+        <source src="Carpenters - Close to you.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- 
+        ====================================================================================
+        CONTENIDO PRINCIPAL DE LA INVITACIÓN
+        ==================================================================================== 
+    -->
+    <div id="invitation-content" class="min-h-screen hidden">
+        
+        <!-- SECCIÓN 1: PORTADA / INFORMACIÓN DEL EVENTO -->
+        <section class="cover-section text-center">
+            <div class="cover-overlay"></div>
+            <div class="relative z-10 w-full px-4">
+                <p class="text-2xl text-gray-100 font-script mb-2">Con la bendición de Dios...</p>
+                <hgroup>
+                    <h2 class="text-6xl md:text-8xl font-script text-white font-bold tracking-wider leading-none">
+                        Valeria & Alfredo
+                    </h2>
+                    <p class="text-lg md:text-xl text-gray-200 font-heading mt-4">
+                        ¡Nos Casamos!
+                    </p>
+                    <p class="text-4xl md:text-5xl font-heading text-white font-semibold mt-4 mb-8">
+                        06/JUNIO/2026
+                    </p>
+                </hgroup>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- CAMBIO 2: SECCIÓN 2: UBICACIONES DE EVENTOS -->
+        <!-- Se coloca justo después de la portada y antes de familiares -->
+        <section class="py-12 md:py-20 bg-light-bg text-center">
+            <h3 class="font-heading text-4xl text-green-dark font-bold mb-10">Acompáñanos</h3>
+
+            <div class="max-w-4xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Bloque 1: Ceremonia Religiosa -->
+                <div class="p-8 bg-white rounded-xl shadow-lg border-t-4 border-gold transition-all hover:shadow-xl">
+                    <!-- Icono de Iglesia/Ubicación (SVG) -->
+                    <img src="iglesia.png" class="w-12 h-12 mx-auto mb-4 text-green-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24" alt="">
+                    
+                    <h4 class="font-heading text-3xl text-green-dark font-semibold mb-2">Ceremonia Religiosa</h4>
+                    <p class="text-lg text-gray-700 font-bold mb-1">12:00 PM</p>
+                    <p class="text-gray-600 mb-4">Parroquia de Santa María de Guadalupe - Mixquiahuala, Hgo</p>
+                    
+                    <!-- Botón para Google Maps -->
+                    <a href="https://maps.app.goo.gl/zyov7jsUpTBRm4Xx6?g_st=aw" target="_blank" 
+                       class="inline-flex items-center px-6 py-2 bg-green-dark text-gold font-bold rounded-full hover:bg-opacity-90 transition transform hover:scale-105 shadow-md">
+                       <span class="mr-2"></span> Ver Ubicación
+                    </a>
+                </div>
+
+                <!-- Bloque 2: Recepción / Evento Comida -->
+                <div class="p-8 bg-white rounded-xl shadow-lg border-t-4 border-gold transition-all hover:shadow-xl">
+                    <!-- Icono de Copas/Evento (SVG) -->
+                    <img src="copa-de-champan.png" class="w-12 h-12 mx-auto mb-4 text-green-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24" alt="">
+            
+                    
+                    <h4 class="font-heading text-3xl text-green-dark font-semibold mb-2">Recepción y Banquete</h4>
+                    <p class="text-lg text-gray-700 font-bold mb-1">02:30 PM</p>
+                    <p class="text-gray-600 mb-4">Salón y jardín Los Alamos - Progreso de Obregón, Hgo</p>
+                    
+                    <!-- Botón para Google Maps -->
+                    <a href="https://maps.app.goo.gl/Cd1eHNKse8uZdzt29?g_st=aw" target="_blank" 
+                       class="inline-flex items-center px-6 py-2 bg-green-dark text-gold font-bold rounded-full hover:bg-opacity-90 transition transform hover:scale-105 shadow-md">
+                       <span class="mr-2"></span> Ver Ubicación
+                    </a>
+                </div>
+            </div>
+        </section>
+        <!-- FIN CAMBIO 2: SECCIÓN 2: UBICACIONES DE EVENTOS -->
+        <!-- ============================================== -->
+
+        <!-- SECCIÓN 3: PADRES Y PADRINOS (Antes SECCIÓN 2) -->
+        <section class="py-12 md:py-16 bg-light-bg border-b border-gray-200">
+            <div class="max-w-4xl mx-auto px-6 text-center">
+                <p class="text-xl font-script text-gold mb-2">Familiares</p>
+                <h3 class="font-heading text-4xl text-green-dark font-semibold mb-10">Nos Acompañan</h3>
+
+                <!-- Contenedor de Padres -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-12">
+                    <!-- Padres de la Novia -->
+                    <div class="p-6 bg-white rounded-xl shadow-md border-t-4 border-green-dark">
+                        <p class="text-xl font-heading text-green-dark font-bold mb-3">Padres de la Novia</p>
+                        <p class="text-lg text-gray-700">Nombre</p>
+                        <p class="text-lg text-gray-700">Nombre</p>
+                    </div>
+                    <!-- Padres del Novio -->
+                    <div class="p-6 bg-white rounded-xl shadow-md border-t-4 border-green-dark">
+                        <p class="text-xl font-heading text-green-dark font-bold mb-3">Padres del Novio</p>
+                        <p class="text-lg text-gray-700">Nombre</p>
+                        <p class="text-lg text-gray-700">Nombre</p>
+                    </div>
+                </div>
+
+                <!-- Contenedor de Padrinos (FLEXIBLE) -->
+                <h4 class="font-heading text-3xl text-green-dark font-semibold mb-6 mt-8 border-b-2 border-gold pb-2 inline-block">Nuestros Padrinos</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-left mt-6">
+                    <!-- Bloque de Padrino 1: Velación -->
+                    <div class="p-4 bg-white rounded-lg shadow-sm border-l-4 border-gold">
+                        <p class="text-green-dark font-bold text-lg font-heading">Padrinos de Velación</p>
+                        <p class="text-gray-600 mt-1">Nombres</p>
+                    </div>
+                    <!-- Bloque de Padrino 2: Anillos -->
+                    <div class="p-4 bg-white rounded-lg shadow-sm border-l-4 border-gold">
+                        <p class="text-green-dark font-bold text-lg font-heading">Padrinos de Anillos</p>
+                        <p class="text-gray-600 mt-1">Nombres</p>
+                    </div>
+                    <!-- Bloque de Padrino 3: Lazo -->
+                    <div class="p-4 bg-white rounded-lg shadow-sm border-l-4 border-gold">
+                        <p class="text-green-dark font-bold text-lg font-heading">Padrinos de Lazo</p>
+                        <p class="text-gray-600 mt-1">Nombres</p>
+                    </div>
+                    <!-- Bloque de Padrino 4: Arras -->
+                    <div class="p-4 bg-white rounded-lg shadow-sm border-l-4 border-gold">
+                        <p class="text-green-dark font-bold text-lg font-heading">Padrinos de Arras</p>
+                        <p class="text-gray-600 mt-1">Nombres</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: ITINERARIO (Antes SECCIÓN 3) -->
+        <section class="py-12 md:py-20 bg-green-dark text-gray-200">
+            <h3 class="font-heading text-5xl text-gold text-center mb-10 font-bold">Nuestro Itinerario</h3>
+            <div class="max-w-lg mx-auto px-6">
+                
+                <div class="space-y-6">
+                    <!-- Item 1-->
+                    <div class="timeline-item">
+                        <p class="text-gold font-bold mb-1 text-lg">12:00 PM</p>
+                        <h4 class="font-heading text-2xl font-semibold">Ceremonia Religiosa</h4>
+                    </div>
+
+                    <!-- Item 2-->
+                    <div class="timeline-item">
+                        <p class="text-gold font-bold mb-1 text-lg">02:00 PM</p>
+                        <h4 class="font-heading text-2xl font-semibold">Recepción y bienvenida</h4>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="timeline-item">
+                        <p class="text-gold font-bold mb-1 text-lg">02:30 PM</p>
+                        <h4 class="font-heading text-2xl font-semibold">Banquete</h4>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="timeline-item">
+                        <p class="text-gold font-bold mb-1 text-lg">04:00 PM</p>
+                        <h4 class="font-heading text-2xl font-semibold">Boda civil</h4>
+                    </div>                    
+
+                    <!-- Item 5-->
+                    <div class="timeline-item">
+                        <p class="text-gold font-bold mb-1 text-lg">04:45 PM</p>
+                        <h4 class="font-heading text-2xl font-semibold">Show de payaso</h4>
+                    </div>
+
+                    <!-- Item 6-->
+                    <div class="timeline-item">
+                        <p class="text-gold font-bold mb-1 text-lg">06:15 PM</p>
+                        <h4 class="font-heading text-2xl font-semibold">Mariachi</h4>
+                    </div>
+
+                    <!-- Item 7-->
+                    <div class="timeline-item">
+                        <p class="text-gold font-bold mb-1 text-lg">07:15 PM</p>
+                        <h4 class="font-heading text-2xl font-semibold">Momentos especiales</h4>
+                    </div>
+
+                    <!-- Item 8-->
+                    <div class="timeline-item">
+                        <p class="text-gold font-bold mb-1 text-lg">08:30 PM</p>
+                        <h4 class="font-heading text-2xl font-semibold">Palabras y discurso</h4>
+                    </div>
+
+                    <!-- Item 9-->
+                    <div class="timeline-item">
+                        <p class="text-gold font-bold mb-1 text-lg">09:00 PM</p>
+                        <h4 class="font-heading text-2xl font-semibold">Pastel</h4>
+                    </div>
+
+                    <!-- Item 10 -->
+                    <div class="timeline-item">
+                        <p class="text-gold font-bold mb-1 text-lg">09:00 PM</p>
+                        <h4 class="font-heading text-2xl font-semibold">Ramo, liga y baile de BF</h4>
+                    </div>
+
+                    <!-- Final de la Línea -->
+                    <div class="timeline-item">
+                        <p class="text-gold font-bold mb-1 text-lg">10:00 PM</p>
+                        <h4 class="font-heading text-2xl font-semibold">Fiesta</h4>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: MOMENTOS (CARRUSEL DE FOTOS AUTO-SCROLL) (Antes SECCIÓN 4) -->
+        <section class="py-12 md:py-20 bg-light-bg text-center border-t border-gray-200">
+            <p class="text-xl font-script text-gold mb-2">Nuestra Historia</p>
+            <h3 class="font-heading text-4xl text-green-dark mb-10 font-bold">Momentos Inolvidables</h3>
+            
+            <div class="overflow-hidden w-full">
+                <div class="carousel-track py-4">
+                    <!-- Set 1 (Imágenes de ejemplo) -->
+                    <img src="WhatsApp Image 2025-11-23 at 8.37.35 PM (6).jpeg" alt="Momento 1">
+                    <img src="WhatsApp Image 2025-11-23 at 8.37.35 PM (1).jpeg" alt="Momento 2">
+                    <img src="WhatsApp Image 2025-11-23 at 8.37.35 PM (2).jpeg" alt="Momento 3">
+                    <img src="WhatsApp Image 2025-11-23 at 8.37.35 PM (3).jpeg" alt="Momento 4">
+                    <img src="WhatsApp Image 2025-11-23 at 8.37.35 PM (4).jpeg" alt="Momento 5">
+                    <img src="WhatsApp Image 2025-11-23 at 8.37.35 PM (5).jpeg" alt="Momento 6">
+                    <img src="WhatsApp Image 2025-11-23 at 8.37.35 PM (6).jpeg" alt="Momento 1">
+                    <img src="WhatsApp Image 2025-11-23 at 8.37.35 PM (1).jpeg" alt="Momento 2">
+                    <img src="WhatsApp Image 2025-11-23 at 8.37.35 PM (2).jpeg" alt="Momento 3">
+                    <img src="WhatsApp Image 2025-11-23 at 8.37.35 PM (3).jpeg" alt="Momento 4">
+                    <img src="WhatsApp Image 2025-11-23 at 8.37.35 PM (4).jpeg" alt="Momento 5">
+                    <img src="WhatsApp Image 2025-11-23 at 8.37.35 PM (5).jpeg" alt="Momento 6">                    
+                    <!-- Set 2 (DUPLICADO: Necesario para el efecto de scroll continuo) -->
+                    <img src="WhatsApp Image 2025-11-23 at 8.37.35 PM (6).jpeg" alt="Momento 1 (dup)">
+                    <img src="WhatsApp Image 2025-11-23 at 8.37.35 PM (1).jpeg" alt="Momento 2 (dup)">
+                    <img src="WhatsApp Image 2025-11-23 at 8.37.35 PM (2).jpeg" alt="Momento 3 (dup)">
+                    <img src="WhatsApp Image 2025-11-23 at 8.37.35 PM (3).jpeg" alt="Momento 4 (dup)">
+                    <img src="WhatsApp Image 2025-11-23 at 8.37.35 PM (4).jpeg" alt="Momento 5 (dup)">
+                    <img src="WhatsApp Image 2025-11-23 at 8.37.35 PM (5).jpeg" alt="Momento 6 (dup)">
+                    <img src="WhatsApp Image 2025-11-23 at 8.37.35 PM (6).jpeg" alt="Momento 1 (dup)">
+                    <img src="WhatsApp Image 2025-11-23 at 8.37.35 PM (1).jpeg" alt="Momento 2 (dup)">
+                    <img src="WhatsApp Image 2025-11-23 at 8.37.35 PM (2).jpeg" alt="Momento 3 (dup)">
+                    <img src="WhatsApp Image 2025-11-23 at 8.37.35 PM (3).jpeg" alt="Momento 4 (dup)">
+                    <img src="WhatsApp Image 2025-11-23 at 8.37.35 PM (4).jpeg" alt="Momento 5 (dup)">
+                    <img src="WhatsApp Image 2025-11-23 at 8.37.35 PM (5).jpeg" alt="Momento 6 (dup)">
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECCIÓN 6: FRASE FINAL Y RSVP (Antes SECCIÓN 5) -->
+        <section id="rsvp" class="py-12 md:py-16 bg-white text-center">
+            <div class="max-w-4xl mx-auto px-6">
+                <h3 class="font-heading text-4xl md:text-5xl text-green-dark font-bold mb-6">
+                    ¡No podemos esperar a verte!
+                </h3>
+                <p class="text-lg md:text-xl text-gray-700 font-heading mb-8">
+                    Su compañía es el regalo más preciado. Gracias por ser parte de este hermoso capítulo.
+                </p>
+
+
+                <!-- Información Adicional -->
+                <div class="mt-12 text-center">
+                    <h4 class="font-heading text-3xl text-green-dark mb-4 font-semibold">Detalles Importantes</h4>
+                    <p class="text-gray-700 mb-2 font-bold">Código de Vestimenta: Formal</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-gray-800 text-center text-gray-400 py-4 text-sm font-body">
+            Valeria & Alfredo | 06 de Junio del 2026.
+        </footer>
+    </div>
+
+    <!-- 
+        ====================================================================================
+        JAVASCRIPT PARA MÚSICA Y CONTROL DE PANTALLA INICIAL
+        ==================================================================================== 
+    -->
+    <script>
+        const startButton = document.getElementById('start-button');
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const invitationContent = document.getElementById('invitation-content');
+        const backgroundMusic = document.getElementById('background-music');
+
+        // Función para iniciar la invitación y la música
+        function startInvitation() {
+            // Intentar reproducir la música
+            backgroundMusic.play().then(() => {
+                console.log("Música iniciada correctamente.");
+            }).catch(error => {
+                console.error("Autoplay bloqueado. Se necesita la interacción del usuario.", error);
+            });
+            
+            // Ocultar la pantalla de bienvenida con una transición
+            welcomeScreen.style.opacity = '0';
+            setTimeout(() => {
+                welcomeScreen.style.display = 'none';
+                invitationContent.classList.remove('hidden');
+            }, 700); // Mismo tiempo que la transición de opacidad
+        }
+
+        // Evento para el botón de inicio
+        startButton.addEventListener('click', startInvitation);
+
+        // Agregando control de audio flotante
+        const audioControl = document.createElement('button');
+        audioControl.innerHTML = '🔇'; // Ícono inicial de mudo
+        audioControl.classList.add('fixed', 'bottom-4', 'right-4', 'p-3', 'rounded-full', 'bg-gold', 'shadow-2xl', 'text-xl', 'z-50', 'text-green-dark', 'transition', 'hover:scale-110');
+        audioControl.title = 'Control de Música';
+        document.body.appendChild(audioControl);
+
+        let isPlaying = false;
+        
+        audioControl.addEventListener('click', () => {
+            if (isPlaying) {
+                backgroundMusic.pause();
+                audioControl.innerHTML = '🔇'; // Icono de mudo
+                isPlaying = false;
+            } else {
+                // Si aún no ha sonado, llama a startInvitation para asegurar el inicio
+                if (backgroundMusic.paused || !isPlaying) {
+                     // Si la pantalla de bienvenida aún está visible, la iniciamos.
+                    if (welcomeScreen.style.opacity !== '0' && welcomeScreen.style.display !== 'none') {
+                        startInvitation();
+                    } else {
+                        // Si ya estamos en el contenido, solo reproducimos la música.
+                        backgroundMusic.play().catch(e => console.error("Error al reanudar la música:", e));
+                    }
+                } else {
+                    backgroundMusic.play().catch(e => console.error("Error al reanudar la música:", e));
+                }
+                audioControl.innerHTML = '🔊'; // Icono de sonido
+                isPlaying = true;
+            }
+        });
+        
+        // Sincronizar el estado del botón con el estado de la música
+        backgroundMusic.onplay = () => {
+            isPlaying = true;
+            audioControl.innerHTML = '🔊';
+        };
+        backgroundMusic.onpause = () => {
+            isPlaying = false;
+            audioControl.innerHTML = '🔇';
+        };
+
+        // Función para evitar el carrusel de pausa con el mouse en dispositivos táctiles (Mejora UX)
+        function checkTouchDevice() {
+            const carouselTrack = document.querySelector('.carousel-track');
+            if (carouselTrack) {
+                if ('ontouchstart' in window || navigator.maxTouchPoints) {
+                    carouselTrack.style.animationPlayState = 'running'; // Asegurar que siempre corra
+                }
+                // Si no es táctil, permite pausa al pasar el mouse
+                carouselTrack.addEventListener('mouseover', () => carouselTrack.style.animationPlayState = 'paused');
+                carouselTrack.addEventListener('mouseout', () => carouselTrack.style.animationPlayState = 'running');
+            }
+        }
+        window.addEventListener('load', checkTouchDevice);
+        
+        // Función para reemplazar alert() (añadida para el botón RSVP)
+        function showCustomAlert(message) {
+            console.log("Acción de Confirmación de Asistencia:", message);
+            // Implementa aquí un modal o un mensaje dentro de la página para informar al usuario.
+            const rsvpButton = document.querySelector('#rsvp button');
+            if (rsvpButton) {
+                let feedback = document.getElementById('rsvp-feedback');
+                if (!feedback) {
+                    feedback = document.createElement('p');
+                    feedback.id = 'rsvp-feedback';
+                    feedback.className = "mt-4 text-green-dark font-bold";
+                    rsvpButton.parentNode.insertBefore(feedback, rsvpButton.nextSibling);
+                }
+                feedback.textContent = "¡Gracias! En un sitio web real, serías redirigido a un formulario.";
+                
+                setTimeout(() => {
+                    feedback.textContent = "";
+                }, 3000);
+            }
+        }
+    </script>
+</body>
+</html>
